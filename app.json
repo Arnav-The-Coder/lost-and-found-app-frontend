@@ -16,9 +16,16 @@
             "CFBundleURLSchemes": [
               "lostfoundapp"
             ]
+          },
+          {
+            "CFBundleURLSchemes": [
+              "lostfoundapp"
+            ]
           }
-        ]
-      }
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.arnavupadhyay.lostandfoundapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -39,7 +46,8 @@
             "DEFAULT"
           ]
         }
-      ]
+      ],
+      "package": "com.arnavupadhyay.lostandfoundapp"
     },
     "web": {
       "bundler": "metro",
