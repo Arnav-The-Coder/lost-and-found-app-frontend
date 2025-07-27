@@ -1,10 +1,10 @@
 import {
-  View,
-  Text,
-  Pressable,
   Image,
   Platform,
+  Pressable,
   StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
 export default function OnboardingScreen({ onFinish }) {
@@ -58,7 +58,7 @@ export default function OnboardingScreen({ onFinish }) {
 
       <Pressable
         onPress={onFinish}
-        className="bg-blue-600 rounded-lg py-3 items-center shadow-sm active:opacity-80 transition-opacity duration-150"
+        className="bg-blue-600 rounded-lg py-3 items-center active:opacity-80 transition-opacity duration-150"
         style={styles.shadow} // Apply platform-specific shadow styles here.
       >
         <Text className="text-white text-lg font-semibold">Get Started</Text>
