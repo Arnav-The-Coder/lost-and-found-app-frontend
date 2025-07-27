@@ -13,14 +13,7 @@
       "infoPlist": {
         "CFBundleURLTypes": [
           {
-            "CFBundleURLSchemes": [
-              "lostfoundapp"
-            ]
-          },
-          {
-            "CFBundleURLSchemes": [
-              "lostfoundapp"
-            ]
+            "CFBundleURLSchemes": ["lostfoundapp"]
           }
         ],
         "ITSAppUsesNonExemptEncryption": false
@@ -41,10 +34,7 @@
               "scheme": "lostfoundapp"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
       "package": "com.arnavupadhyay.lostandfoundapp"
