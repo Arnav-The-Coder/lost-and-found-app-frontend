@@ -1,3 +1,4 @@
+import * as Linking from "expo-linking";
 import { Slot } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useCallback, useEffect, useState } from "react";
@@ -6,6 +7,18 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import { AuthProvider } from "../context/AuthContext";
 import "./globals.css";
+
+const prefix = Linking.createURL("/");
+
+export const linking = {
+  prefixes: [prefix, "lostfoundapp://"],
+  config: {
+    screens: {
+      "reset-password": "reset-password",
+      // add other routes here if needed
+    },
+  },
+};
 
 // Keep the splash screen visible while we fetch resources.
 SplashScreen.preventAutoHideAsync();
