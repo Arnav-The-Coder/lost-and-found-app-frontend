@@ -1,15 +1,44 @@
-import "./globals.css";
 import { Slot } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { useCallback, useEffect, useState } from "react";
+import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { AuthProvider } from "../context/AuthContext";
 import Toast from "react-native-toast-message";
+import { AuthProvider } from "../context/AuthContext";
+import "./globals.css";
+
+// Keep the splash screen visible while we fetch resources.
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const [appIsReady, setAppIsReady] = useState(false);
+
+  useEffect(() => {
+    async function prepare() {
+      // Preload assets, fonts, or do any async setup here.
+      setAppIsReady(true);
+    }
+    prepare();
+  }, []);
+
+  const onLayoutRootView = useCallback(async () => {
+    if (appIsReady) {
+      await SplashScreen.hideAsync();
+    }
+  }, [appIsReady]);
+
+  if (!appIsReady) {
+    // Optionally render nothing or a custom loader here.
+    return null;
+  }
+
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <Slot />
-        <Toast />
+        <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
+          <Slot />
+          <Toast />
+        </View>
       </AuthProvider>
     </SafeAreaProvider>
   );
