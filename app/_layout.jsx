@@ -15,7 +15,7 @@ export const linking = {
   config: {
     screens: {
       "reset-password": "reset-password",
-      // add other routes here if needed
+      login: "login",
     },
   },
 };
