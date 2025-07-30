@@ -45,7 +45,7 @@ export function AuthProvider({ children }) {
     return result;
   };
 
-  const register = async (email, location, password) => {
+  const register = async (email, location, city, state, password) => {
     const result = await storeRegister(email, location, city, state, password);
     return result;
   };

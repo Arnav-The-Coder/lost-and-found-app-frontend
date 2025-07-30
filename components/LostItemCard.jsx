@@ -53,7 +53,7 @@ export default function LostItemCard({ item }) {
   };
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, styles.shadow]}>
       {/* Flag button - positioned top-right */}
       <TouchableOpacity
         onPress={handleReport}
@@ -81,7 +81,7 @@ export default function LostItemCard({ item }) {
             {item.user.location || "Unknown location"}
           </Text>
           {(item.user.city || item.user.state) && (
-            <Text className="text-sm text-gray-500">
+            <Text className="text-sm text-gray-500 ml-2">
               {[item.user.city, item.user.state].filter(Boolean).join(", ")}
             </Text>
           )}
@@ -121,6 +121,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 16,
     marginVertical: 8,
+  },
+  shadow: {
     ...Platform.select({
       ios: {
         shadowColor: "#000",

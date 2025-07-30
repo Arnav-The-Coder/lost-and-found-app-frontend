@@ -15,7 +15,7 @@ export const useAuthStore = create((set) => ({
   isCheckingAuth: true,
   userRole: null,
 
-  register: async (email, location, password) => {
+  register: async (email, location, city, state, password) => {
     set({ isLoading: true }); // Set loading state to true, because we start doing something.
     try {
       const response = await fetch(`${API_URL}/api/auth/register`, {
