@@ -1,27 +1,28 @@
+import { Ionicons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Redirect, useRouter } from "expo-router";
+import { useEffect, useState } from "react";
 import {
-  View,
-  Text,
+  ActivityIndicator,
   Alert,
   FlatList,
-  TouchableOpacity,
   Image,
-  ActivityIndicator,
-  RefreshControl,
-  Pressable,
-  StyleSheet,
   Platform,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useEffect, useState } from "react";
-import { useRouter, Redirect } from "expo-router";
-import { API_URL } from "../../constants/api";
-import ProfileHeader from "../../components/ProfileHeader";
-import LogoutButton from "../../components/LogoutButton";
-import { Ionicons } from "@expo/vector-icons";
-import { sleep } from "./lost";
+import ContactAdminModal from "../../components/ContactAdminModal";
 import Loader from "../../components/Loader";
-import { useAuth } from "../../context/AuthContext";
+import LogoutButton from "../../components/LogoutButton";
+import ProfileHeader from "../../components/ProfileHeader";
 import SafeScreen from "../../components/SafeScreen";
+import { API_URL } from "../../constants/api";
+import { useAuth } from "../../context/AuthContext";
+import { sleep } from "./lost";
 
 export default function Profile() {
   const [lostItems, setLostItems] = useState([]);
@@ -30,6 +31,7 @@ export default function Profile() {
   const [deleteLostItemId, setDeleteLostItemId] = useState(null);
   const { token, isAuthenticated, userRole } = useAuth();
   const router = useRouter();
+  const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
     if (isAuthenticated && userRole !== "admin") {
@@ -247,6 +249,22 @@ export default function Profile() {
                   </TouchableOpacity>
                 </View>
               }
+            />
+            <TouchableOpacity
+              onPress={() => setModalVisible(true)}
+              className="bg-blue-600 rounded-xl py-4 mx-6 my-4 items-center justify-center"
+              style={styles.shadow}
+            >
+              <Text className="text-white text-base font-semibold">
+                Contact Admin
+              </Text>
+            </TouchableOpacity>
+
+            {/* CONTACT ADMIN MODAL */}
+            <ContactAdminModal
+              visible={modalVisible}
+              onClose={() => setModalVisible(false)}
+              token={token}
             />
           </>
         )}

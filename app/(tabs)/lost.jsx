@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { StatusBar } from "react-native-web";
 import Loader from "../../components/Loader";
 import LostItemCard from "../../components/LostItemCard";
 import SafeScreen from "../../components/SafeScreen";
@@ -105,6 +106,7 @@ export default function Lost() {
 
   return (
     <SafeScreen>
+      <StatusBar barStyle="dark-content" backgroundColor="#F9FAFB" />
       <View className="flex-1 bg-[#F9FAFB] px-6 pt-6">
         <FlatList
           data={filteredLostItems}
