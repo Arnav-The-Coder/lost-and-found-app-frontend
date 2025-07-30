@@ -1,17 +1,17 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
-  View,
-  Text,
-  Image,
-  TouchableOpacity,
   ActivityIndicator,
   Alert,
+  Image,
   Platform,
   StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import { formatPublishDate } from "../lib/utils";
 import { API_URL } from "../constants/api";
-import { Ionicons } from "@expo/vector-icons";
+import { formatPublishDate } from "../lib/utils";
 
 export default function LostItemCard({ item }) {
   const [reportLoading, setReportLoading] = useState(false);
@@ -80,6 +80,11 @@ export default function LostItemCard({ item }) {
           <Text className="text-xl font-semibold text-gray-800">
             {item.user.location || "Unknown location"}
           </Text>
+          {(item.user.city || item.user.state) && (
+            <Text className="text-sm text-gray-500">
+              {[item.user.city, item.user.state].filter(Boolean).join(", ")}
+            </Text>
+          )}
         </View>
       ) : (
         <Text className="text-gray-500 italic mb-4">

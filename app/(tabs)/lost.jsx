@@ -1,19 +1,19 @@
-import React, { useEffect, useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useState } from "react";
 import {
+  ActivityIndicator,
   FlatList,
+  Image,
+  RefreshControl,
   Text,
   View,
-  ActivityIndicator,
-  RefreshControl,
-  Image,
 } from "react-native";
-import { API_URL } from "../../constants/api";
-import { Ionicons } from "@expo/vector-icons";
 import Loader from "../../components/Loader";
-import SearchBar from "../../components/SearchBar";
-import SafeScreen from "../../components/SafeScreen";
-import useDebouncedValue from "../../hooks/useDebouncedValue";
 import LostItemCard from "../../components/LostItemCard";
+import SafeScreen from "../../components/SafeScreen";
+import SearchBar from "../../components/SearchBar";
+import { API_URL } from "../../constants/api";
+import useDebouncedValue from "../../hooks/useDebouncedValue";
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -88,7 +88,13 @@ export default function Lost() {
   };
 
   const filteredLostItems = lostItems.filter((item) =>
-    [item.object, item.description, item.user?.location].some((field) =>
+    [
+      item.object,
+      item.description,
+      item.user?.location,
+      item.user?.city,
+      item.user?.state,
+    ].some((field) =>
       field?.toLowerCase().includes(debouncedSearch.toLowerCase())
     )
   );

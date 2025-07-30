@@ -1,23 +1,25 @@
-import {
-  View,
-  Text,
-  Platform,
-  KeyboardAvoidingView,
-  TextInput,
-  TouchableOpacity,
-  Alert,
-  StatusBar,
-  SafeAreaView,
-  ActivityIndicator,
-  StyleSheet,
-} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Ionicons } from "@expo/vector-icons";
+import {
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { useAuth } from "../../context/AuthContext";
 
 const Signup = () => {
   const [location, setLocation] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -27,7 +29,7 @@ const Signup = () => {
   const router = useRouter();
 
   const handleSignUp = async () => {
-    const result = await register(email, location, password);
+    const result = await register(email, location, city, state, password);
     if (!result.success) {
       Alert.alert("Error", result.error);
     } else {
@@ -94,7 +96,7 @@ const Signup = () => {
                   <Text className="text-sm font-semibold text-gray-700 mb-3">
                     Location
                   </Text>
-                  <View className="flex-row items-center bg-gray-50 border border-gray-300 rounded-xl px-3 py-2">
+                  <View className="flex-row items-center bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 mb-2">
                     <Ionicons
                       name="location-outline"
                       size={20}
@@ -102,10 +104,36 @@ const Signup = () => {
                     />
                     <TextInput
                       className="flex-1 ml-2 text-gray-800 text-base leading-[17px]"
-                      placeholder="Freedom High"
+                      placeholder="Example: Freedom High School"
                       value={location}
                       onChangeText={setLocation}
                       autoCapitalize="none"
+                      placeholderTextColor="#9CA3AF"
+                    />
+                  </View>
+                  <View className="flex-row items-center bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 mb-2">
+                    <Ionicons
+                      name="business-outline"
+                      size={20}
+                      color="#4B5563"
+                    />
+                    <TextInput
+                      className="flex-1 ml-2 text-gray-800 text-base leading-[17px]"
+                      placeholder="Example: Orlando"
+                      value={city}
+                      onChangeText={setCity}
+                      autoCapitalize="words"
+                      placeholderTextColor="#9CA3AF"
+                    />
+                  </View>
+                  <View className="flex-row items-center bg-gray-50 border border-gray-300 rounded-xl px-3 py-2">
+                    <Ionicons name="flag-outline" size={20} color="#4B5563" />
+                    <TextInput
+                      className="flex-1 ml-2 text-gray-800 text-base leading-[17px]"
+                      placeholder="Example: Florida"
+                      value={state}
+                      onChangeText={setState}
+                      autoCapitalize="words"
                       placeholderTextColor="#9CA3AF"
                     />
                   </View>
