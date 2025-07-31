@@ -1,5 +1,5 @@
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import { MaterialCommunityIcons, Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function TabLayout() {
@@ -28,7 +28,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="lost"
         options={{
-          title: "Lost",
+          title: "Found",
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons name="magnify" color={color} size={size} />
           ),
@@ -37,10 +37,10 @@ export default function TabLayout() {
       <Tabs.Screen
         name="found"
         options={{
-          title: "Found",
+          title: "Upload",
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons
-              name="package-variant-closed"
+              name="cloud-upload-outline"
               color={color}
               size={size}
             />

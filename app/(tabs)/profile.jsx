@@ -8,7 +8,6 @@ import {
   FlatList,
   Image,
   Platform,
-  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
@@ -224,7 +223,7 @@ export default function Profile() {
               renderItem={renderLostItem}
               keyExtractor={(item) => item._id}
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: 24 }}
+              contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}
               refreshControl={
                 <RefreshControl
                   refreshing={refreshing}
@@ -232,16 +231,21 @@ export default function Profile() {
                 />
               }
               ListEmptyComponent={
-                <View className="flex-1 justify-center items-center px-6 py-12">
-                  <Ionicons name="search-outline" size={80} color="#9CA3AF" />
-                  <Text className="text-xl text-gray-700 mt-6 text-center">
+                <View className="flex-1 justify-center items-center bg-transparent rounded-2xl">
+                  <Ionicons name="search-outline" size={100} color="#9CA3AF" />
+                  <Text className="text-2xl font-extrabold text-gray-700 mt-5 text-center">
                     Nothing found here... yet!
+                  </Text>
+                  <Text className="text-base text-gray-500 mt-3 text-center leading-6">
+                    Looks like you haven't reported any lost items. Start by
+                    adding your first one!
                   </Text>
                   <TouchableOpacity
                     onPress={() => router.push("/found")}
-                    className="text-base text-gray-500 mt-2 text-center leading-relaxed max-w-sm"
+                    activeOpacity={0.7}
+                    className="mt-8 bg-indigo-600 px-8 py-4 rounded-full"
                   >
-                    <Text className="underline">
+                    <Text className="text-white text-base font-semibold text-center">
                       Report Your First Lost Item
                     </Text>
                   </TouchableOpacity>
@@ -250,21 +254,6 @@ export default function Profile() {
             />
           </>
         )}
-        <Pressable
-          onPress={handleClearAsyncStorage}
-          style={{
-            backgroundColor: "#f87171",
-            padding: 12,
-            borderRadius: 8,
-            marginHorizontal: 24,
-            marginBottom: 12,
-            alignItems: "center",
-          }}
-        >
-          <Text style={{ color: "white", fontWeight: "bold" }}>
-            Clear AsyncStorage
-          </Text>
-        </Pressable>
       </View>
     </SafeScreen>
   );

@@ -123,7 +123,6 @@ export default function Lost() {
               rounded-full
               w-16 h-16
               items-center justify-center
-              shadow-lg
               z-50
             "
           style={styles.fabShadow}
@@ -135,7 +134,7 @@ export default function Lost() {
           data={filteredLostItems}
           renderItem={renderItem}
           keyExtractor={(item) => item._id}
-          contentContainerStyle={{ paddingBottom: 24 }}
+          contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
@@ -172,13 +171,15 @@ export default function Lost() {
             ) : null
           }
           ListEmptyComponent={
-            <View className="flex-1 justify-center items-center px-6 py-12">
-              <Ionicons name="search-outline" size={80} color="#9CA3AF" />
-              <Text className="text-xl text-gray-700 mt-6 text-center">
+            <View className="flex-grow justify-center items-center bg-transparent px-8">
+              <Ionicons name="search-outline" size={100} color="#9CA3AF" />
+              <Text className="text-3xl font-extrabold text-gray-700 mt-10 text-center">
                 Nothing found here... yet!
               </Text>
-              <Text className="text-base text-gray-500 mt-2 text-center leading-relaxed max-w-sm">
-                Try a different keyword or check your spelling.
+
+              <Text className="text-base text-gray-500 mt-4 text-center leading-7 max-w-sm">
+                Try a different keyword, check your spelling, or add new items
+                to see them here.
               </Text>
             </View>
           }
