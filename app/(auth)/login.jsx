@@ -25,9 +25,8 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  // Use the login function and isLoadingAuth state directly from AuthContext.
   const { login, isLoadingAuth } = useAuth();
-  const router = useRouter(); // Still need useRouter for navigation to signup.
+  const router = useRouter();
 
   console.log("Login screen mounted");
 
@@ -43,21 +42,20 @@ const Login = () => {
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: "#F9FAFB" }}
-      edges={["top"]}
+      edges={["top", "bottom"]}
     >
       <StatusBar barStyle="dark-content" backgroundColor="white" />
       <KeyboardAwareScrollView
         bottomOffset={62}
-        style={{ flex: 1, marginBottom: 62 }}
+        contentContainerStyle={styles.scrollContent}
+        style={{ marginBottom: 62 }}
+        keyboardShouldPersistTaps="handled"
       >
-        <View
-          className="flex-1 bg-[#F9FAFB] px-6 justify-center items-center"
-          style={styles.container}
-        >
+        <View style={styles.container}>
           {/* ILLUSTRATION */}
           <Image
             source={require("../../assets/images/login-page-illustration.png")}
-            className="w-full h-48 -mb-4 pb-0 mx-auto"
+            style={styles.illustration}
             resizeMode="cover"
           />
 
@@ -121,7 +119,7 @@ const Login = () => {
                 styles.loginButton,
                 isLoadingAuth && styles.loginButtonDisabled,
               ]}
-              disabled={isLoadingAuth} // Use isLoadingAuth from AuthContext.
+              disabled={isLoadingAuth}
             >
               {isLoadingAuth ? (
                 <ActivityIndicator color="#FFFFFF" />
@@ -168,23 +166,24 @@ const Login = () => {
 };
 
 const styles = StyleSheet.create({
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: "center",
+    padding: 24,
+  },
   container: {
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 2, // Android uses elevation 2.
-      },
-    }),
+    width: "100%",
+    alignItems: "center",
+  },
+  illustration: {
+    width: "100%",
+    height: 192,
+    marginBottom: -16,
   },
   formCard: {
     backgroundColor: "white",
     borderWidth: 1,
-    borderColor: "#e5e7eb", // Tailwind gray-200
+    borderColor: "#e5e7eb",
     borderRadius: 20,
     padding: 24,
     width: "100%",
@@ -197,12 +196,12 @@ const styles = StyleSheet.create({
         shadowRadius: 6,
       },
       android: {
-        elevation: 2, // Android shadow.
+        elevation: 2,
       },
     }),
   },
   loginButton: {
-    backgroundColor: "#2563EB", // Tailwind blue-600
+    backgroundColor: "#2563EB",
     borderRadius: 16,
     paddingVertical: 12,
     alignItems: "center",
@@ -216,12 +215,12 @@ const styles = StyleSheet.create({
         shadowRadius: 4,
       },
       android: {
-        elevation: 2, // Android shadow.
+        elevation: 2,
       },
     }),
   },
   loginButtonDisabled: {
-    backgroundColor: "#60A5FA", // Tailwind blue-400
+    backgroundColor: "#60A5FA",
   },
 });
 

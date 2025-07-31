@@ -26,7 +26,7 @@ const Signup = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const { isLoadingAuth, register } = useAuth(); // Use isLoadingAuth from AuthContext instead of isLoading.
+  const { isLoadingAuth, register } = useAuth();
   const [accountPending, setAccountPending] = useState(false);
 
   const router = useRouter();
@@ -43,22 +43,25 @@ const Signup = () => {
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: "#F9FAFB" }}
-      edges={["top"]}
+      edges={["top", "bottom"]}
     >
       <StatusBar barStyle="dark-content" backgroundColor="white" />
       <KeyboardAwareScrollView
         bottomOffset={62}
-        style={{ flex: 1, marginBottom: 62 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: "center",
+          padding: 24,
+        }}
+        style={{ marginBottom: 46 }}
+        keyboardShouldPersistTaps="handled"
       >
-        <View
-          className="flex-1 bg-[#F9FAFB] px-6 justify-center items-center"
-          style={styles.container}
-        >
+        <View style={styles.container}>
           {accountPending ? (
             // ✅ Account Pending View
             <View
               style={[styles.card, styles.shadow]}
-              className="items-center justify-center max-w-md self-center"
+              className="items-center justify-center"
             >
               <Text className="text-xl font-bold text-gray-800 text-center mb-4">
                 ✅ Account Created
@@ -235,30 +238,22 @@ const Signup = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 2, // Android shadow elevation of 2.
-      },
-    }),
+    justifyContent: "center",
+    alignItems: "center",
+    width: "100%",
   },
   card: {
     backgroundColor: "white",
     borderRadius: 20,
     paddingVertical: 32,
     paddingHorizontal: 24,
-    maxWidth: 400,
     width: "100%",
+    maxWidth: 400,
   },
   formCard: {
     backgroundColor: "white",
     borderWidth: 1,
-    borderColor: "#e5e7eb", // Tailwind gray-200.
+    borderColor: "#e5e7eb",
     borderRadius: 20,
     padding: 24,
     width: "100%",
@@ -273,12 +268,12 @@ const styles = StyleSheet.create({
         shadowRadius: 5,
       },
       android: {
-        elevation: 2, // Android shadow elevation of 2.
+        elevation: 2,
       },
     }),
   },
   button: {
-    backgroundColor: "#2563EB", // Tailwind blue-600.
+    backgroundColor: "#2563EB",
     borderRadius: 16,
     paddingVertical: 12,
     alignItems: "center",
@@ -292,12 +287,12 @@ const styles = StyleSheet.create({
         shadowRadius: 4,
       },
       android: {
-        elevation: 2, // Android shadow elevation of 2.
+        elevation: 2,
       },
     }),
   },
   buttonDisabled: {
-    backgroundColor: "#60A5FA", // Tailwind blue-400.
+    backgroundColor: "#60A5FA",
   },
 });
 
