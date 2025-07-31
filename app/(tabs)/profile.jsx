@@ -15,7 +15,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import ContactAdminModal from "../../components/ContactAdminModal";
 import Loader from "../../components/Loader";
 import LogoutButton from "../../components/LogoutButton";
 import ProfileHeader from "../../components/ProfileHeader";
@@ -31,7 +30,6 @@ export default function Profile() {
   const [deleteLostItemId, setDeleteLostItemId] = useState(null);
   const { token, isAuthenticated, userRole } = useAuth();
   const router = useRouter();
-  const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
     if (isAuthenticated && userRole !== "admin") {
@@ -249,22 +247,6 @@ export default function Profile() {
                   </TouchableOpacity>
                 </View>
               }
-            />
-            <TouchableOpacity
-              onPress={() => setModalVisible(true)}
-              className="bg-blue-600 rounded-xl py-4 mx-6 my-4 items-center justify-center"
-              style={styles.shadow}
-            >
-              <Text className="text-white text-base font-semibold">
-                Contact Admin
-              </Text>
-            </TouchableOpacity>
-
-            {/* CONTACT ADMIN MODAL */}
-            <ContactAdminModal
-              visible={modalVisible}
-              onClose={() => setModalVisible(false)}
-              token={token}
             />
           </>
         )}

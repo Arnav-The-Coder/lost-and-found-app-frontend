@@ -4,11 +4,15 @@ import {
   ActivityIndicator,
   FlatList,
   Image,
+  Platform,
   RefreshControl,
+  StatusBar,
+  StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
-import { StatusBar } from "react-native-web";
+import ContactAdminModal from "../../components/ContactAdminModal";
 import Loader from "../../components/Loader";
 import LostItemCard from "../../components/LostItemCard";
 import SafeScreen from "../../components/SafeScreen";
@@ -25,6 +29,7 @@ export default function Lost() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [modalVisible, setModalVisible] = useState(false);
 
   const debouncedSearch = useDebouncedValue(searchQuery, 300);
 
@@ -107,7 +112,25 @@ export default function Lost() {
   return (
     <SafeScreen>
       <StatusBar barStyle="dark-content" backgroundColor="#F9FAFB" />
-      <View className="flex-1 bg-[#F9FAFB] px-6 pt-6">
+      <View className="flex-1 relative bg-[#F9FAFB] px-6 pt-6">
+        <TouchableOpacity
+          onPress={() => setModalVisible(true)}
+          activeOpacity={0.8}
+          className="
+              absolute
+              bottom-8 right-6
+              bg-blue-600
+              rounded-full
+              w-16 h-16
+              items-center justify-center
+              shadow-lg
+              z-50
+            "
+          style={styles.fabShadow}
+        >
+          <Ionicons name="chatbubbles-outline" size={28} color="#fff" />
+        </TouchableOpacity>
+
         <FlatList
           data={filteredLostItems}
           renderItem={renderItem}
@@ -160,7 +183,27 @@ export default function Lost() {
             </View>
           }
         />
+        <ContactAdminModal
+          visible={modalVisible}
+          onClose={() => setModalVisible(false)}
+        />
       </View>
     </SafeScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  fabShadow: {
+    ...Platform.select({
+      ios: {
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.18,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 8,
+      },
+    }),
+  },
+});
