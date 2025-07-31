@@ -1,23 +1,23 @@
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  View,
-  Text,
-  FlatList,
-  Button,
-  Alert,
-  StatusBar,
-  SafeAreaView,
-  TouchableOpacity,
-  RefreshControl,
   ActivityIndicator,
-  StyleSheet,
+  Alert,
+  Button,
+  FlatList,
   Platform,
+  RefreshControl,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import { useAuth } from "../../context/AuthContext";
-import { useRouter } from "expo-router";
-import { API_URL } from "../../constants/api";
 import Toast from "react-native-toast-message";
 import Loader from "../../components/Loader";
+import { API_URL } from "../../constants/api";
+import { useAuth } from "../../context/AuthContext";
 
 // This component provides tabs to switch user status views.
 const StatusTabs = ({ currentStatus, setCurrentStatus }) => {
@@ -220,85 +220,96 @@ const AdminDashboard = () => {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "white" }} edges={["top"]}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: "white",
+        paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
+      }}
+      edges={["top", "left", "right"]}
+    >
       <StatusBar barStyle="dark-content" backgroundColor="white" />
-      {/* Render tabs to switch user status. */}
+
+      {/* Always show the status tabs */}
       <StatusTabs
         currentStatus={currentStatus}
         setCurrentStatus={setCurrentStatus}
       />
 
-      {/* Display user list. */}
-      <FlatList
-        data={users}
-        keyExtractor={(item) => item._id}
-        contentContainerStyle={{ paddingBottom: 20 }}
-        onEndReached={loadMoreUsers} // Trigger pagination load.
-        onEndReachedThreshold={0.5} // Load when scrolled 50% from bottom.
-        ListEmptyComponent={
-          !loading && users.length === 0 ? (
-            <View className="flex-1 justify-center items-center mt-10">
-              <Text className="text-lg text-gray-500">
-                No {currentStatus} users found.
-              </Text>
-              {currentStatus === "pending" && (
-                <Text className="text-md text-gray-400 mt-2">
-                  New users will appear here for approval.
+      {/* Make sure FlatList is scrollable and flexible */}
+      <View style={{ flex: 1 }}>
+        <FlatList
+          data={users}
+          keyExtractor={(item) => item._id}
+          contentContainerStyle={{
+            paddingBottom: 20,
+            flexGrow: 1,
+          }}
+          onEndReached={loadMoreUsers}
+          onEndReachedThreshold={0.5}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
+          ListEmptyComponent={
+            !loading ? (
+              <View className="flex-1 justify-center items-center mt-10">
+                <Text className="text-lg text-gray-500">
+                  No {currentStatus} users found.
                 </Text>
-              )}
+                {currentStatus === "pending" && (
+                  <Text className="text-md text-gray-400 mt-2">
+                    New users will appear here for approval.
+                  </Text>
+                )}
+              </View>
+            ) : null
+          }
+          ListFooterComponent={
+            loading && page > 1 ? (
+              <View style={{ padding: 16 }}>
+                <ActivityIndicator size="large" />
+              </View>
+            ) : null
+          }
+          renderItem={({ item }) => (
+            <View
+              style={styles.userCard}
+              className="p-4 m-3 bg-gray-100 rounded-lg"
+            >
+              <Text className="text-lg font-semibold mb-1">
+                Email: {item.email}
+              </Text>
+              <Text className="text-gray-700 mb-1">
+                Location: {item.location}
+              </Text>
+              <Text className="text-gray-600 mb-3">
+                Status:{" "}
+                {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
+              </Text>
+              <View className="flex-row justify-between">
+                {item.status === "pending" && (
+                  <>
+                    <Button
+                      title="✅ Approve"
+                      onPress={() => updateStatus(item._id, "approve")}
+                    />
+                    <Button
+                      title="❌ Reject"
+                      color="orange"
+                      onPress={() => updateStatus(item._id, "reject")}
+                    />
+                  </>
+                )}
+                <Button
+                  title="🗑 Delete"
+                  color="red"
+                  onPress={() => confirmDelete(item._id)}
+                />
+              </View>
             </View>
-          ) : null
-        }
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-        ListFooterComponent={
-          loading && page > 1 ? (
-            <View style={{ padding: 16 }}>
-              <ActivityIndicator size="large" />
-            </View>
-          ) : null
-        }
-        renderItem={({ item }) => (
-          <View
-            style={styles.userCard}
-            className="p-4 m-3 bg-gray-100 rounded-lg"
-          >
-            <Text className="text-lg font-semibold mb-1">
-              Email: {item.email}
-            </Text>
-            <Text className="text-gray-700 mb-1">
-              Location: {item.location}
-            </Text>
-            <Text className="text-gray-600 mb-3">
-              Status:{" "}
-              {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
-            </Text>
-            <View className="flex-row justify-between">
-              {/* Show Approve/Reject only if user is pending */}
-              {item.status === "pending" && (
-                <>
-                  <Button
-                    title="✅ Approve"
-                    onPress={() => updateStatus(item._id, "approve")}
-                  />
-                  <Button
-                    title="❌ Reject"
-                    color="orange"
-                    onPress={() => updateStatus(item._id, "reject")}
-                  />
-                </>
-              )}
-              {/* Always show Delete. */}
-              <Button
-                title="🗑 Delete"
-                color="red"
-                onPress={() => confirmDelete(item._id)}
-              />
-            </View>
-          </View>
-        )}
-      />
+          )}
+        />
+      </View>
     </SafeAreaView>
   );
 };
