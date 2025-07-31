@@ -1,15 +1,15 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import {
-  View,
-  Text,
   Image,
-  TouchableOpacity,
   Platform,
   StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import { useRouter } from "expo-router";
-import { useAuthStore } from "../store/authStore";
 import { formatMemberSince } from "../lib/utils";
-import { Ionicons } from "@expo/vector-icons";
+import { useAuthStore } from "../store/authStore";
 
 const ProfileHeader = () => {
   const { user } = useAuthStore();
