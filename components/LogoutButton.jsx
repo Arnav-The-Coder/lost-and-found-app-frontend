@@ -1,15 +1,13 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import {
-  View,
-  Text,
-  TouchableOpacity,
   Alert,
   Platform,
   StyleSheet,
+  Text,
+  TouchableOpacity,
 } from "react-native";
-import React from "react";
 import { useAuth } from "../context/AuthContext";
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
 
 const LogoutButton = () => {
   const { logout } = useAuth();
@@ -22,7 +20,7 @@ const LogoutButton = () => {
         text: "Logout",
         onPress: async () => {
           await logout();
-          router.replace("/(tabs)/lost");
+          router.replace("/lost");
         },
         style: "destructive",
       },

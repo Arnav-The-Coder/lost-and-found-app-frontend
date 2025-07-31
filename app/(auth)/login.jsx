@@ -5,7 +5,6 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  KeyboardAvoidingView,
   Platform,
   SafeAreaView,
   StatusBar,
@@ -15,6 +14,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import {
+  KeyboardAwareScrollView,
+  KeyboardToolbar,
+} from "react-native-keyboard-controller";
 import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
@@ -33,7 +36,7 @@ const Login = () => {
     if (!result.success) {
       Alert.alert("Error", result.error);
     } else {
-      router.replace("/(tabs)/profile");
+      router.replace("/profile");
     }
   };
 
@@ -43,9 +46,9 @@ const Login = () => {
       edges={["top"]}
     >
       <StatusBar barStyle="dark-content" backgroundColor="white" />
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      <KeyboardAwareScrollView
+        bottomOffset={62}
+        style={{ flex: 1, marginBottom: 62 }}
       >
         <View
           className="flex-1 bg-[#F9FAFB] px-6 justify-center items-center"
@@ -131,7 +134,7 @@ const Login = () => {
 
             {/* FORGOT PASSWORD BUTTON */}
             <TouchableOpacity
-              onPress={() => router.push("/(auth)/forgot-password")}
+              onPress={() => router.push("/forgot-password")}
               className="mt-2 self-center"
             >
               <Text className="text-blue-500 font-semibold">
@@ -147,7 +150,7 @@ const Login = () => {
               <TouchableOpacity
                 onPress={() =>
                   router.push({
-                    pathname: "/(auth)/signup",
+                    pathname: "/signup",
                   })
                 }
               >
@@ -158,7 +161,8 @@ const Login = () => {
             </View>
           </View>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
+      <KeyboardToolbar />
     </SafeAreaView>
   );
 };

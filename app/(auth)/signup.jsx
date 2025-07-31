@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  KeyboardAvoidingView,
   Platform,
   SafeAreaView,
   StatusBar,
@@ -14,6 +13,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import {
+  KeyboardAwareScrollView,
+  KeyboardToolbar,
+} from "react-native-keyboard-controller";
 import { useAuth } from "../../context/AuthContext";
 
 const Signup = () => {
@@ -43,9 +46,9 @@ const Signup = () => {
       edges={["top"]}
     >
       <StatusBar barStyle="dark-content" backgroundColor="white" />
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      <KeyboardAwareScrollView
+        bottomOffset={62}
+        style={{ flex: 1, marginBottom: 62 }}
       >
         <View
           className="flex-1 bg-[#F9FAFB] px-6 justify-center items-center"
@@ -67,7 +70,7 @@ const Signup = () => {
               </Text>
 
               <TouchableOpacity
-                onPress={() => router.replace("/(auth)/login")}
+                onPress={() => router.replace("/login")}
                 style={[styles.button, styles.shadow]}
                 className="bg-blue-600 rounded-xl py-3 px-6 mt-6"
               >
@@ -223,7 +226,8 @@ const Signup = () => {
             </View>
           )}
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
+      <KeyboardToolbar />
     </SafeAreaView>
   );
 };

@@ -1,9 +1,6 @@
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
   ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
@@ -11,10 +8,13 @@ import {
   SafeAreaView,
   StatusBar,
   StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import { useRouter, useLocalSearchParams } from "expo-router";
-import { API_URL } from "../../constants/api";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { API_URL } from "../../constants/api";
 
 const ResetPassword = () => {
   const [newPassword, setNewPassword] = useState("");
@@ -54,7 +54,7 @@ const ResetPassword = () => {
         "Success",
         "Your password has been reset. You can now log in."
       );
-      router.replace("/(auth)/login");
+      router.replace("/login");
     } catch (error) {
       Alert.alert("Error", error.message || "Something went wrong.");
     } finally {

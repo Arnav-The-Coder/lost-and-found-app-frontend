@@ -9,7 +9,7 @@ function CustomBackButton() {
     <TouchableOpacity
       style={{ marginLeft: 16 }}
       onPress={() => {
-        router.replace("/(tabs)/lost");
+        router.replace("/lost");
       }}
     >
       <Ionicons name="arrow-back" size={24} color="#111" />

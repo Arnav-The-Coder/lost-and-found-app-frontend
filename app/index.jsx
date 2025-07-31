@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import { useRouter } from "expo-router";
-import { useAuth } from "../context/AuthContext";
-import Loader from "../components/Loader";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
+import Loader from "../components/Loader";
 import OnboardingScreen from "../components/OnboardingScreen";
+import { useAuth } from "../context/AuthContext";
 
 export default function Index() {
   const { isAuthenticated, isLoadingAuth } = useAuth();
@@ -25,9 +25,9 @@ export default function Index() {
       // Proceed to redirect only when auth finished loading
       setTimeout(() => {
         if (isAuthenticated) {
-          router.replace("/(tabs)/profile");
+          router.replace("/profile");
         } else {
-          router.replace("/(tabs)/lost");
+          router.replace("/lost");
         }
       }, 0);
     }
