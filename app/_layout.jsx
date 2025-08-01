@@ -23,6 +23,12 @@ export const linking = {
 // Keep the splash screen visible while we fetch resources.
 SplashScreen.preventAutoHideAsync();
 
+// Set the animation options.
+SplashScreen.setOptions({
+  duration: 1000,
+  fade: true,
+});
+
 export default function RootLayout() {
   const [appIsReady, setAppIsReady] = useState(false);
 
