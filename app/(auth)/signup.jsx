@@ -6,7 +6,6 @@ import {
   Alert,
   Platform,
   SafeAreaView,
-  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -45,7 +44,6 @@ const Signup = () => {
       style={{ flex: 1, backgroundColor: "#F9FAFB" }}
       edges={["top", "bottom"]}
     >
-      <StatusBar barStyle="dark-content" backgroundColor="white" />
       <KeyboardAwareScrollView
         bottomOffset={62}
         contentContainerStyle={{

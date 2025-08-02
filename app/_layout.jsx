@@ -34,8 +34,14 @@ export default function RootLayout() {
 
   useEffect(() => {
     async function prepare() {
-      // Preload assets, fonts, or do any async setup here.
-      setAppIsReady(true);
+      try {
+        // Simulate a delay for demonstration purposes (remove this in production).
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+      } catch (e) {
+        console.warn(e);
+      } finally {
+        setAppIsReady(true);
+      }
     }
     prepare();
   }, []);

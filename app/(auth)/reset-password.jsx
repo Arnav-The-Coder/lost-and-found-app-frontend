@@ -6,7 +6,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
-  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -67,7 +66,6 @@ const ResetPassword = () => {
       className="flex-1 bg-gray-50"
       style={{ paddingTop: insets.top }}
     >
-      <StatusBar barStyle="dark-content" backgroundColor="white" />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1 justify-center p-6"

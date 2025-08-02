@@ -65,8 +65,9 @@
           "backgroundColor": "#ffffff",
           "dark": {
             "image": "./assets/images/splash-icon-dark.png",
-            "backgroundColor": "#121212"
-          }
+            "backgroundColor": "#000000"
+          },
+          "imageWidth": 240
         }
       ],
       "expo-web-browser"

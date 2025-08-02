@@ -6,7 +6,6 @@ import {
   Image,
   Platform,
   RefreshControl,
-  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -111,7 +110,6 @@ export default function Lost() {
 
   return (
     <SafeScreen>
-      <StatusBar barStyle="dark-content" backgroundColor="#F9FAFB" />
       <View className="flex-1 relative bg-[#F9FAFB] px-6 pt-6">
         <TouchableOpacity
           onPress={() => setModalVisible(true)}
