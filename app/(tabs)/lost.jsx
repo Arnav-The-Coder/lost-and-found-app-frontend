@@ -1,7 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
   FlatList,
   Image,
   Platform,
@@ -29,6 +28,18 @@ export default function Lost() {
   const [hasMore, setHasMore] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [modalVisible, setModalVisible] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState("all");
+
+  // Derive unique locations from lostItems.
+  const locations = Array.from(
+    new Set(
+      lostItems
+        .map(
+          (item) => item.user?.location || item.user?.city || item.user?.state
+        )
+        .filter(Boolean) // Remove null/undefined.
+    )
+  );
 
   const debouncedSearch = useDebouncedValue(searchQuery, 300);
 
@@ -42,7 +53,7 @@ export default function Lost() {
       else if (pageNum === 1) setLoading(true);
 
       const response = await fetch(
-        `${API_URL}/api/lost?page=${pageNum}&limit=5`
+        `${API_URL}/api/lost?page=${pageNum}&limit=20`
       );
 
       const data = await response.json();
@@ -51,14 +62,6 @@ export default function Lost() {
         throw new Error(data.message || "Failed to fetch lost items");
       }
 
-      /*
-        If it's a refresh or first page, use only the new data items.
-        Otherwise, merge old and new lostItems, then:
-          1. Extract all _id values.
-          2. Remove duplicates using Set.
-          3. For each unique ID, find and return the first matching lostItem object.
-        This ensures no duplicate items appear when paginating.
-      */
       const uniqueLostItems =
         refresh || pageNum == 1
           ? data.items
@@ -92,8 +95,8 @@ export default function Lost() {
     }
   };
 
-  const filteredLostItems = lostItems.filter((item) =>
-    [
+  const filteredLostItems = lostItems.filter((item) => {
+    const matchesSearch = [
       item.object,
       item.description,
       item.user?.location,
@@ -101,8 +104,16 @@ export default function Lost() {
       item.user?.state,
     ].some((field) =>
       field?.toLowerCase().includes(debouncedSearch.toLowerCase())
-    )
-  );
+    );
+
+    const matchesLocation =
+      selectedLocation === "all" ||
+      item.user?.location === selectedLocation ||
+      item.user?.city === selectedLocation ||
+      item.user?.state === selectedLocation;
+
+    return matchesSearch && matchesLocation;
+  });
 
   const renderItem = ({ item }) => <LostItemCard item={item} />;
 
@@ -111,6 +122,7 @@ export default function Lost() {
   return (
     <SafeScreen>
       <View className="flex-1 relative bg-[#F9FAFB] px-6 pt-6">
+        {/* Floating Contact Admin FAB */}
         <TouchableOpacity
           onPress={() => setModalVisible(true)}
           activeOpacity={0.8}
@@ -138,14 +150,18 @@ export default function Lost() {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={() => {
-                fetchLostItems(1, true); // Get the latest results and refresh.
+                fetchLostItems(1, true);
               }}
             />
           }
           onEndReached={handleLoadMore}
           onEndReachedThreshold={0.1}
+          ListHeaderComponentStyle={{ zIndex: 1000, elevation: 1000 }}
           ListHeaderComponent={
-            <View className="mb-4 px-4 pt-2 items-center">
+            <View
+              className="mb-4 px-4 pt-2 items-center"
+              style={{ zIndex: 1000, elevation: 1000, position: "relative" }}
+            >
               <Image
                 source={require("../../assets/images/login-page-illustration.png")}
                 className="w-full h-48 -mb-10 -mt-10 pb-0 mx-auto"
@@ -154,34 +170,119 @@ export default function Lost() {
               <Text className="text-base text-gray-500 mt-2 text-center pb-4">
                 Discover items reported as found.
               </Text>
-              <SearchBar value={searchQuery} onChange={setSearchQuery} />
-              <Text className="text-sm text-gray-500 mt-1 text-center">
+              <View
+                style={{
+                  width: "100%",
+                  position: "relative",
+                  zIndex: 1000,
+                  elevation: 1000,
+                }}
+              >
+                <SearchBar
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  locations={locations}
+                  selectedLocation={selectedLocation}
+                  onLocationChange={setSelectedLocation}
+                />
+              </View>
+              <Text className="text-sm text-gray-500 mt-3 text-center">
                 {filteredLostItems.length} result
                 {filteredLostItems.length === 1 ? "" : "s"} found
               </Text>
             </View>
           }
-          ListFooterComponent={
-            hasMore && lostItems.length > 0 ? (
-              <View className="py-8 items-center justify-center">
-                <ActivityIndicator size="large" color="#4B5563" />
-              </View>
-            ) : null
-          }
           ListEmptyComponent={
-            <View className="flex-grow justify-center items-center bg-transparent px-8">
-              <Ionicons name="search-outline" size={100} color="#9CA3AF" />
-              <Text className="text-3xl font-extrabold text-gray-700 mt-10 text-center">
-                Nothing found here... yet!
-              </Text>
-
-              <Text className="text-base text-gray-500 mt-4 text-center leading-7 max-w-sm">
-                Try a different keyword, check your spelling, or add new items
-                to see them here.
-              </Text>
-            </View>
+            !loading && (
+              <View
+                style={{
+                  flex: 1,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  paddingHorizontal: 32,
+                  paddingVertical: 48,
+                }}
+              >
+                {lostItems.length === 0 ? (
+                  <>
+                    <Text
+                      style={{
+                        fontSize: 20,
+                        fontWeight: "600",
+                        color: "#374151", // darker gray for stronger emphasis
+                        textAlign: "center",
+                        marginBottom: 12,
+                      }}
+                    >
+                      No lost items have been reported yet.
+                    </Text>
+                    <Text
+                      style={{
+                        fontSize: 16,
+                        color: "#6b7280", // medium gray
+                        textAlign: "center",
+                        lineHeight: 22,
+                      }}
+                    >
+                      Be the first to report a lost item.
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <Text
+                      style={{
+                        fontSize: 20,
+                        fontWeight: "600",
+                        color: "#374151",
+                        textAlign: "center",
+                        marginBottom: 12,
+                      }}
+                    >
+                      No results found.
+                    </Text>
+                    <Text
+                      style={{
+                        fontSize: 16,
+                        color: "#6b7280",
+                        textAlign: "center",
+                        lineHeight: 22,
+                        marginBottom: 16,
+                      }}
+                    >
+                      Try adjusting your search or filters.
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSearchQuery("");
+                        setSelectedLocation("all");
+                      }}
+                      style={{
+                        marginTop: 10,
+                        paddingVertical: 12,
+                        paddingHorizontal: 24,
+                        backgroundColor: "#2563eb",
+                        borderRadius: 8,
+                      }}
+                      activeOpacity={0.8}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 16,
+                          color: "#fff",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        Clear filters
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                )}
+              </View>
+            )
           }
         />
+
+        {/* Contact admin modal */}
         <ContactAdminModal
           visible={modalVisible}
           onClose={() => setModalVisible(false)}
