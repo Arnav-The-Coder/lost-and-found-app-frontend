@@ -16,7 +16,8 @@
             "CFBundleURLSchemes": ["lostfoundapp"]
           }
         ],
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "This app requires access to the camera to allow users to upload photos of lost and found items."
       },
       "bundleIdentifier": "com.arnavupadhyay.lostandfoundapp",
       "icon": {
