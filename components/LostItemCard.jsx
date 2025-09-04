@@ -108,7 +108,7 @@ export default function LostItemCard({ item }) {
           {item.description}
         </Text>
         <Text className="text-sm text-gray-400 pt-1">
-          Reported on {formatPublishDate(item.createdAt)}
+          Found on {formatPublishDate(item.createdAt)}
         </Text>
       </View>
     </View>
