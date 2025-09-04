@@ -20,6 +20,11 @@
       "android": {
         "serviceAccountKeyPath": "./ServiceAccountLostAndFound.json",
         "track": "internal"
+      },
+      "ios": {
+        "appleId": "arnavbaksu@gmail.com",
+        "ascAppId": "6751924673",
+        "appleTeamId": "6GMRTP28AT"
       }
     }
   }
