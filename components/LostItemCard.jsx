@@ -19,7 +19,7 @@ export default function LostItemCard({ item }) {
   const handleReport = () => {
     Alert.alert(
       "Report Lost Item",
-      "Are you sure you want to report this lost item? The admin will be notified.",
+      "Are you sure you want to report this image as inappropriate content? The admin will be notified.",
       [
         { text: "Cancel", style: "cancel" },
         {

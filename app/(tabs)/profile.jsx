@@ -373,12 +373,25 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     backgroundColor: "#dc2626", // Tailwind red-600
-    borderRadius: 16,
+    borderRadius: 12,
     paddingVertical: 16,
     marginHorizontal: 24,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 16,
+    marginBottom: 20,
+  },
+  shadow: {
+    ...Platform.select({
+      ios: {
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 2, // Android shadow as elevation 2.
+      },
+    }),
   },
 });

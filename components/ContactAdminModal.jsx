@@ -36,7 +36,7 @@ export default function ContactAdminModal({ visible, onClose, token }) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Failed to send");
-      Alert.alert("Success", "Message sent to admin.");
+      Alert.alert("Success", "Message sent to support.");
       setMessage("");
       onClose();
     } catch (error) {
@@ -50,7 +50,7 @@ export default function ContactAdminModal({ visible, onClose, token }) {
     <Modal visible={visible} animationType="slide" transparent>
       <View className="flex-1 bg-[#00000099] justify-center p-5">
         <View className="bg-white rounded-lg p-5 max-h-[80%]">
-          <Text className="text-lg font-bold mb-4">Contact Admin</Text>
+          <Text className="text-lg font-bold mb-4">Contact Support</Text>
           <Text className="mb-2">
             Please enter your message or feedback here:
           </Text>

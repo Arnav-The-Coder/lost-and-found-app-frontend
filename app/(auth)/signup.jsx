@@ -12,10 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import {
-  KeyboardAwareScrollView,
-  KeyboardToolbar,
-} from "react-native-keyboard-controller";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useAuth } from "../../context/AuthContext";
 
 const Signup = () => {
@@ -51,7 +48,6 @@ const Signup = () => {
           justifyContent: "center",
           padding: 24,
         }}
-        style={{ marginBottom: 46 }}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.container}>
@@ -228,7 +224,6 @@ const Signup = () => {
           )}
         </View>
       </KeyboardAwareScrollView>
-      <KeyboardToolbar />
     </SafeAreaView>
   );
 };

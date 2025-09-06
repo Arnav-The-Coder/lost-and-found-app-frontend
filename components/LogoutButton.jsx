@@ -30,7 +30,7 @@ const LogoutButton = () => {
   return (
     <TouchableOpacity
       onPress={confirmLogout}
-      className="flex-row items-center justify-center bg-red-500 py-4 rounded-xl mx-6 mt-6 mb-6"
+      className="flex-row items-center justify-center bg-red-500 py-4 rounded-xl mx-6 mt-6"
       style={styles.shadow}
     >
       <Ionicons

@@ -13,10 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import {
-  KeyboardAwareScrollView,
-  KeyboardToolbar,
-} from "react-native-keyboard-controller";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
@@ -158,7 +155,6 @@ const Login = () => {
           </View>
         </View>
       </KeyboardAwareScrollView>
-      <KeyboardToolbar />
     </SafeAreaView>
   );
 };
