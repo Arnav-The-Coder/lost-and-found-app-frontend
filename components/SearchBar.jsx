@@ -60,6 +60,7 @@ const SearchBar = ({
           }}
           zIndex={1000}
           zIndexInverse={3000}
+          listMode="SCROLLVIEW"
         />
       </View>
     </View>

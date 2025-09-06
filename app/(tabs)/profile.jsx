@@ -16,6 +16,8 @@ import {
 } from "react-native";
 import Loader from "../../components/Loader";
 import LogoutButton from "../../components/LogoutButton";
+
+// ...existing code...
 import ProfileHeader from "../../components/ProfileHeader";
 import SafeScreen from "../../components/SafeScreen";
 import { API_URL } from "../../constants/api";
@@ -23,11 +25,55 @@ import { useAuth } from "../../context/AuthContext";
 import { sleep } from "./lost";
 
 export default function Profile() {
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [lostItems, setLostItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [deleteLostItemId, setDeleteLostItemId] = useState(null);
-  const { token, isAuthenticated, userRole } = useAuth();
+  const { token, isAuthenticated, userRole, logout } = useAuth();
+
+  const handleDeleteAccount = async () => {
+    try {
+      setIsDeletingAccount(true);
+      const response = await fetch(`${API_URL}/api/user/delete`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to delete account");
+      }
+      Alert.alert("Account Deleted", "Your account has been deleted.", [
+        {
+          text: "OK",
+          onPress: () => {
+            logout();
+            router.replace("/(auth)/login");
+          },
+        },
+      ]);
+    } catch (error) {
+      Alert.alert("Error", error.message || "Failed to delete account");
+    } finally {
+      setIsDeletingAccount(false);
+    }
+  };
+
+  const confirmDeleteAccount = () => {
+    Alert.alert(
+      "Delete Account",
+      "Are you sure you want to delete your account? This will permanently delete your account and all your reported lost items.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: handleDeleteAccount,
+        },
+      ]
+    );
+  };
+
   const router = useRouter();
 
   useEffect(() => {
@@ -169,6 +215,37 @@ export default function Profile() {
       <View className="flex-1 bg-[#F9FAFB]">
         <ProfileHeader />
         <LogoutButton />
+        {/* Delete Account Button for non-admin users */}
+        {userRole !== "admin" && (
+          <TouchableOpacity
+            onPress={confirmDeleteAccount}
+            disabled={isDeletingAccount}
+            style={[
+              styles.deleteButton,
+              styles.shadow,
+              { opacity: isDeletingAccount ? 0.6 : 1 },
+            ]}
+            className="flex-row items-center justify-center bg-red-600 py-4 rounded-xl mx-6 mt-4"
+            accessibilityLabel="Delete Account"
+            accessibilityRole="button"
+          >
+            {isDeletingAccount ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <>
+                <Ionicons
+                  name="trash-outline"
+                  size={20}
+                  color="white"
+                  className="mr-2"
+                />
+                <Text className="text-white text-base font-semibold">
+                  Delete Account
+                </Text>
+              </>
+            )}
+          </TouchableOpacity>
+        )}
         {userRole === "admin" && (
           <>
             <TouchableOpacity
@@ -293,5 +370,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+  },
+  deleteButton: {
+    backgroundColor: "#dc2626", // Tailwind red-600
+    borderRadius: 16,
+    paddingVertical: 16,
+    marginHorizontal: 24,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 16,
   },
 });
