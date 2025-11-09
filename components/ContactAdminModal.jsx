@@ -52,7 +52,8 @@ export default function ContactAdminModal({ visible, onClose, token }) {
         <View className="bg-white rounded-lg p-5 max-h-[80%]">
           <Text className="text-lg font-bold mb-4">Contact Support</Text>
           <Text className="mb-2">
-            Please enter your message or feedback here:
+            Share your message or feedback below. Add your email if you'd like a
+            response back:
           </Text>
           <TextInput
             className="border border-gray-300 rounded-md h-24 p-2 text-top mb-4"

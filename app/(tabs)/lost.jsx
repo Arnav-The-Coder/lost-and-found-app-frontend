@@ -168,7 +168,8 @@ export default function Lost() {
                 resizeMode="cover"
               />
               <Text className="text-base text-gray-500 mt-2 text-center pb-4">
-                Discover items reported as found.
+                View found items and collect yours from the Lost & Found area at
+                your location.
               </Text>
               <View
                 style={{

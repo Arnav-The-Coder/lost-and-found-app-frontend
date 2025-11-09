@@ -4,6 +4,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Modal,
   Platform,
   StyleSheet,
   Text,
@@ -15,6 +16,7 @@ import { formatPublishDate } from "../lib/utils";
 
 export default function LostItemCard({ item }) {
   const [reportLoading, setReportLoading] = useState(false);
+  const [imageModalVisible, setImageModalVisible] = useState(false);
 
   const handleReport = () => {
     Alert.alert(
@@ -93,13 +95,41 @@ export default function LostItemCard({ item }) {
       )}
 
       {/* ITEM IMAGE */}
-      <View className="rounded-xl overflow-hidden border border-gray-100 mb-4">
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={() => setImageModalVisible(true)}
+        className="rounded-xl overflow-hidden border border-gray-100 mb-4"
+      >
         <Image
           source={{ uri: item.image }}
           className="w-full h-48"
           resizeMode="cover"
         />
-      </View>
+      </TouchableOpacity>
+
+      {/* Fullscreen image modal */}
+      <Modal
+        visible={imageModalVisible}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setImageModalVisible(false)}
+      >
+        <View style={modalStyles.modalBackground}>
+          <TouchableOpacity
+            style={modalStyles.closeButton}
+            onPress={() => setImageModalVisible(false)}
+            accessibilityLabel="Close full image"
+          >
+            <Ionicons name="close" size={28} color="#fff" />
+          </TouchableOpacity>
+
+          <Image
+            source={{ uri: item.image }}
+            style={modalStyles.fullImage}
+            resizeMode="contain"
+          />
+        </View>
+      </Modal>
 
       {/* ITEM INFO */}
       <View className="-mt-2 mb-4">
@@ -134,5 +164,26 @@ const styles = StyleSheet.create({
         elevation: 2,
       },
     }),
+  },
+});
+
+const modalStyles = StyleSheet.create({
+  modalBackground: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.95)",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 16,
+  },
+  fullImage: {
+    width: "100%",
+    height: "80%",
+  },
+  closeButton: {
+    position: "absolute",
+    top: 36,
+    right: 20,
+    zIndex: 20,
+    padding: 8,
   },
 });
