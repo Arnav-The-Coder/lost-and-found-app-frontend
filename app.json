@@ -2,7 +2,7 @@
   "expo": {
     "name": "Lost & Found",
     "slug": "lost-and-found-app",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/ios-light.png",
     "scheme": "lostfoundapp",
@@ -20,6 +20,7 @@
         "NSCameraUsageDescription": "This app requires access to the camera to allow users to upload photos of lost and found items."
       },
       "bundleIdentifier": "com.arnavupadhyay.lostandfoundapp",
+      "buildNumber": "2",
       "icon": {
         "dark": "./assets/images/ios-dark.png",
         "light": "./assets/images/ios-light.png",
@@ -44,7 +45,8 @@
           "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
-      "package": "com.arnavupadhyay.lostandfoundapp"
+      "package": "com.arnavupadhyay.lostandfoundapp",
+      "versionCode": 2
     },
     "web": {
       "bundler": "metro",
